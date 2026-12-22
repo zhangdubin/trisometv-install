@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>TrisomeTV 安装引导页</title>
+    <style>
+      :root {
+        --bg: #08090e;
+        --panel: #12141d;
+        --panel-2: #171a26;
+        --line: #262b3d;
+        --text: #f4f6fb;
+        --muted: #a7aec2;
+        --faint: #767e96;
+        --amber: #ffb224;
+        --amber-ink: #1d1403;
+        --green: #3ddc97;
+        --red: #ff6b5e;
+        --red-bg: rgba(255, 107, 94, 0.12);
+        --amber-bg: rgba(255, 178, 36, 0.12);
+        --green-bg: rgba(61, 220, 151, 0.12);
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(120% 420px at 50% -120px, rgba(255, 178, 36, 0.16), rgba(255, 178, 36, 0) 62%),
+          var(--bg);
+        color: var(--text);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 28px 18px 40px; }
+      button, a.btn { font: inherit; }
+      button { cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+      /* ---------- 头部 ---------- */
+      .hero { text-align: center; padding: 10px 0 22px; }
+      .mark {
+        width: 72px; height: 72px; margin: 0 auto 16px;
+        border-radius: 20px;
+        background: linear-gradient(150deg, #232840, #10121c);
+        border: 1px solid var(--line);
+        display: grid; place-items: center;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      }
+      .hero h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; letter-spacing: 0.01em; }
+      .hero p { margin: 0; color: var(--muted); font-size: 17px; }
+
+      /* ---------- 检测卡 ---------- */
+      .detect {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        text-align: center;
+      }
+      .detect .big { font-size: 27px; font-weight: 700; line-height: 1.35; margin: 0; }
+      .detect .sub { color: var(--muted); margin: 8px 0 0; }
+      .pill {
+        display: inline-block; margin-top: 14px;
+        padding: 6px 16px; border-radius: 999px;
+        background: var(--amber-bg); color: var(--amber);
+        font-weight: 700; font-size: 16px;
+      }
+      .pill.green { background: var(--green-bg); color: var(--green); }
+      .pill.grey { background: rgba(167, 174, 194, 0.14); color: var(--muted); }
+      .qr { margin: 20px auto 4px; width: 196px; }
+      .qr-box {
+        position: relative;
+        border: 2px dashed #3a415c; border-radius: 16px;
+        padding: 14px; background: #0c0e16;
+      }
+      .qr-box svg { display: block; width: 100%; height: auto; opacity: 0.55; }
+      .qr-tag {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        background: var(--amber); color: var(--amber-ink);
+        font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 999px;
+        white-space: nowrap;
+      }
+      .qr p { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+      .banner {
+        margin-top: 16px; border-radius: 14px; padding: 14px 16px;
+        background: var(--amber-bg); border: 1px solid rgba(255, 178, 36, 0.45);
+        color: #ffd98a; font-size: 16px; text-align: left;
+      }
+      .banner strong { color: var(--amber); }
+
+      /* ---------- 手动选择 ---------- */
+      .manual-toggle {
+        display: block; width: 100%; min-height: 52px; margin-top: 14px;
+        background: none; border: 1px solid var(--line); border-radius: 14px;
+        color: var(--muted); font-size: 16px; padding: 12px;
+      }
+      .manual-toggle:active { background: var(--panel-2); }
+      .manual { margin-top: 12px; display: grid; gap: 10px; }
+      .manual[hidden] { display: none; }
+      .route-opt {
+        text-align: left; width: 100%; min-height: 56px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        color: var(--text); padding: 14px 16px;
+      }
+      .route-opt .t { font-weight: 700; font-size: 17px; display: block; }
+      .route-opt .d { color: var(--muted); font-size: 15px; display: block; margin-top: 2px; }
+      .route-opt[aria-pressed="true"] { border-color: var(--amber); background: var(--panel-2); }
+
+      /* ---------- 路线与步骤 ---------- */
+      .route-head { margin: 34px 0 6px; }
+      .route-head h2 { font-size: 25px; margin: 0; line-height: 1.35; }
+      .route-head .intro { color: var(--muted); margin: 8px 0 0; }
+      .alert {
+        margin-top: 16px; border-radius: 14px; padding: 16px;
+        background: var(--red-bg); border: 1px solid rgba(255, 107, 94, 0.55);
+        font-size: 16px;
+      }
+      .alert strong { color: var(--red); }
+      .alert code {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        background: rgba(0, 0, 0, 0.35); padding: 1px 7px; border-radius: 6px;
+        font-size: 15px; word-break: break-all;
+      }
+      .progress { margin: 22px 0 16px; }
+      .progress .label {
+        display: flex; justify-content: space-between; align-items: baseline;
+        color: var(--muted); font-size: 15px; margin-bottom: 8px;
+      }
+      .progress .label b { color: var(--text); font-size: 17px; }
+      .bar { height: 10px; border-radius: 999px; background: #1d2130; overflow: hidden; }
+      .bar i {
+        display: block; height: 100%; width: 0;
+        background: linear-gradient(90deg, #ffcf5c, var(--amber));
+        border-radius: 999px; transition: width 0.45s ease;
+      }
+      ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .step {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px;
+      }
+      .step .head { display: flex; align-items: center; gap: 14px; }
+      .num {
+        flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: #1d2130; color: var(--muted);
+        font-weight: 700; font-size: 18px;
+      }
+      .step .title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
+      .tag {
+        display: inline-block; vertical-align: 2px; margin-left: 8px;
+        font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+        background: var(--red-bg); color: var(--red); border: 1px solid rgba(255, 107, 94, 0.5);
+        white-space: nowrap;
+      }
+      .tag.ok { background: var(--green-bg); color: var(--green); border-color: rgba(61, 220, 151, 0.5); }
+      .step .body { color: var(--muted); margin: 12px 0 0; }
+      .step .body strong { color: var(--text); }
+      .step .note {
+        margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+        background: rgba(0, 0, 0, 0.28); border: 1px solid var(--line);
+        font-size: 15px; color: var(--muted);
+      }
+      .step .note strong { color: var(--amber); }
+      .step.todo { opacity: 0.45; }
+      .step.current { border-color: rgba(255, 178, 36, 0.65); background: var(--panel-2); }
+      .step.current .num { background: var(--amber); color: var(--amber-ink); }
+      .step.done .num { background: var(--green); color: #06281a; }
+      .step.done .title { color: var(--muted); }
+      .revisit {
+        background: none; border: 0; padding: 6px 0; margin-left: auto; flex: 0 0 auto;
+        color: var(--faint); font-size: 14px; min-height: 40px;
+      }
+      .actions { display: grid; gap: 10px; margin-top: 16px; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 56px; padding: 14px 18px; border-radius: 14px;
+        font-size: 18px; font-weight: 700; text-decoration: none; text-align: center;
+        border: 1px solid var(--line); color: var(--text); background: #1a1e2c;
+      }
+      .btn:active { transform: scale(0.99); }
+      .btn.primary { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+      .btn.done-btn { background: var(--green); border-color: var(--green); color: #06281a; }
+      .btn .ext { font-size: 15px; opacity: 0.75; font-weight: 400; }
+
+      .finish {
+        margin-top: 16px; text-align: center;
+        background: var(--green-bg); border: 1px solid rgba(61, 220, 151, 0.55);
+        border-radius: var(--radius); padding: 26px 20px;
+      }
+      .finish[hidden] { display: none; }
+      .finish h3 { font-size: 24px; margin: 10px 0 6px; }
+      .finish p { color: var(--muted); margin: 0 0 18px; }
+      .finish .btn { max-width: 360px; margin: 0 auto; }
+
+      /* ---------- 安全提示 ---------- */
+      .safety { margin-top: 38px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .safety h2 { font-size: 20px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+      .safety ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+      .safety li { display: flex; gap: 12px; color: var(--muted); }
+      .safety li svg { flex: 0 0 auto; margin-top: 4px; }
+      .safety strong { color: var(--text); }
+
+      footer { margin-top: 30px; display: flex; justify-content: space-between; gap: 16px; color: var(--faint); font-size: 13px; }
+      footer .proto { text-align: right; }
+
+      @media (min-width: 760px) {
+        .wrap { padding-top: 44px; }
+        .hero h1 { font-size: 38px; }
+        .detect .big { font-size: 30px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .bar i { transition: none; }
+        .btn:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="5" width="19" height="14" rx="3.5" stroke="#ffb224" stroke-width="1.8"/>
+            <path d="M10.2 9.3v5.4c0 .8.9 1.3 1.6.9l4.4-2.7c.6-.4.6-1.4 0-1.8l-4.4-2.7c-.7-.4-1.6.1-1.6.9Z" fill="#ffb224"/>
+          </svg>
+        </div>
+        <h1>在 iPhone 上装 TrisomeTV</h1>
+        <p>先自动看一下你的系统版本，再给你最省事的装法，一步一步跟着点就行。</p>
+      </header>
+
+      <section class="detect" aria-live="polite">
+        <p class="big" id="detectBig">正在检测你的设备…</p>
+        <p class="sub" id="detectSub">稍等一秒</p>
+        <span class="pill grey" id="detectPill" hidden></span>
+
+        <div class="qr" id="qrBlock" hidden>
+          <div class="qr-box" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="#e8ecf6">
+              <rect x="4" y="4" width="26" height="26" rx="3"/><rect x="70" y="4" width="26" height="26" rx="3"/><rect x="4" y="70" width="26" height="26" rx="3"/>
+              <rect x="10" y="10" width="14" height="14" rx="2" fill="#0c0e16"/><rect x="76" y="10" width="14" height="14" rx="2" fill="#0c0e16"/><rect x="10" y="76" width="14" height="14" rx="2" fill="#0c0e16"/>
+              <rect x="38" y="6" width="8" height="8"/><rect x="52" y="6" width="8" height="8"/><rect x="38" y="20" width="8" height="8"/><rect x="54" y="18" width="6" height="6"/>
+              <rect x="6" y="38" width="8" height="8"/><rect x="20" y="46" width="8" height="8"/><rect x="38" y="38" width="10" height="10"/><rect x="56" y="40" width="8" height="8"/>
+              <rect x="72" y="38" width="8" height="8"/><rect x="86" y="46" width="8" height="8"/><rect x="44" y="56" width="8" height="8"/><rect x="62" y="56" width="10" height="10"/>
+              <rect x="84" y="62" width="10" height="10"/><rect x="38" y="74" width="8" height="8"/><rect x="54" y="72" width="8" height="8"/><rect x="70" y="78" width="8" height="8"/>
+              <rect x="86" y="84" width="8" height="8"/><rect x="46" y="88" width="8" height="8"/><rect x="8" y="56" width="6" height="6"/>
+            </svg>
+            <span class="qr-tag">二维码占位</span>
+          </div>
+          <p>用 iPhone 的相机扫码，在手机上打开这一页（正式发布时换成真实二维码）</p>
+        </div>
+
+        <div class="banner" id="wechatBanner" hidden>
+          <strong>先换到 Safari 打开：</strong>你现在是在微信 / QQ 里打开的，这里面装不了。点右上角「···」，选「在 Safari 中打开」，再按下面步骤走。
+        </div>
+      </section>
+
+      <button class="manual-toggle" id="manualToggle" aria-expanded="false" aria-controls="manualPanel">
+        我的版本不对 / 手动选择路线
+      </button>
+      <div class="manual" id="manualPanel" hidden>
+        <button class="route-opt" data-route="sideinstaller" aria-pressed="false">
+          <span class="t">iOS 27 或更高</span>
+          <span class="d">SideInstaller 免电脑路线，全程在手机上完成</span>
+        </button>
+        <button class="route-opt" data-route="trollstore" aria-pressed="false">
+          <span class="t">iOS 14.0 – 17.0</span>
+          <span class="d">TrollStore 路线，装好后免续签（个别版本需要电脑）</span>
+        </button>
+        <button class="route-opt" data-route="sidestore" aria-pressed="false">
+          <span class="t">iOS 17.0.1 – 26.x</span>
+          <span class="d">SideStore 路线，首次需要电脑，之后手机上续签</span>
+        </button>
+        <p style="margin:2px 4px 0;color:var(--faint);font-size:14px;">不知道自己的版本？打开手机「设置 → 通用 → 关于本机」，看「iOS 版本」那一行。</p>
+      </div>
+
+      <section aria-live="polite">
+        <div class="route-head">
+          <h2 id="routeTitle"></h2>
+          <p class="intro" id="routeIntro"></p>
+        </div>
+        <div class="alert" id="routeAlert" hidden></div>
+
+        <div class="progress">
+          <div class="label"><span id="progressText">第 1 步</span><span id="progressCount"></span></div>
+          <div class="bar" role="progressbar" aria-label="安装进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <i id="progressFill"></i>
+          </div>
+        </div>
+
+        <ol class="steps" id="steps"></ol>
+
+        <div class="finish" id="finishCard" hidden>
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="#3ddc97" stroke-width="1.8"/>
+            <path d="m8 12.5 2.7 2.7L16.3 9.5" stroke="#3ddc97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>装好了！</h3>
+          <p>回到手机桌面，打开 TrisomeTV 就能看了。</p>
+          <button class="btn" id="restartBtn" type="button">重新看一遍步骤</button>
+        </div>
+      </section>
+
+      <section class="safety">
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 5 5.8v5.4c0 4.5 3 7.7 7 9.3 4-1.6 7-4.8 7-9.3V5.8L12 3Z" stroke="#ffb224" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m9 11.8 2.2 2.2 4-4.2" stroke="#ffb224" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          安全提醒，先看一眼
+        </h2>
+        <ul>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3ddc97" stroke-width="2"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>只从本页给出的官方链接操作</strong>，不要去搜索引擎里点来路不明的「一键安装」网站。</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3ddc97" stroke-width="2"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Apple 账号密码只在 SideInstaller / SideStore 本机 App 里输入</strong>，任何网页让你输 Apple 密码，都直接关掉。</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3ddc97" stroke-width="2"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>本页不收集任何账号信息</strong>，也不会让你填密码、验证码。</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <span>TrisomeTV 安装引导</span>
+        
+      </footer>
+    </main>
+
+    <script>
+      /* ================================================================
+         ★ 配置区（发布前只需要改这里）★
+         TrisomeTV IPA 下载地址：把下面的占位地址换成正式地址即可，
+         页面里所有「下载 TrisomeTV」按钮都会自动指向它。
+         ================================================================ */
+      var IPA_DOWNLOAD_URL = "https://github.com/zhangdubin/trisometv-install/raw/main/TrisomeTV.ipa";
+
+      var SIDEINSTALLER_SITE = "https://sideinstaller.net/";
+      var SIDEINSTALLER_GITHUB = "https://github.com/FrizzleM/SideInstaller";
+
+      /* ---------------- 路线数据 ---------------- */
+      var ROUTES = {
+        sideinstaller: {
+          title: "免电脑路线：SideInstaller",
+          intro: "你的系统够新，全程不用电脑。照着下面 5 步在手机上点完，就能把 TrisomeTV 装好。整个过程请连着 Wi-Fi。",
+          introPreview: "如果你的 iPhone 是 iOS 27 或更高版本，就走这条路线：全程不用电脑，照着下面 5 步在手机上点完即可。整个过程请连着 Wi-Fi。下面是路线预览。",
+          alert: "<strong>认准官方地址，谨防假站：</strong>SideInstaller 官方只有 <code>sideinstaller.net</code> 和 GitHub 上的 <code>FrizzleM/SideInstaller</code>。<code>sideinstaller.com</code> 是假站，可能盗号，千万不要打开，更不要在任何非官方页面输入 Apple 账号密码。",
+          steps: [
+            {
+              title: "装 WireGuard，导入 Loopback 配置",
+              body: "先去 <strong>App Store</strong> 下载 <strong>WireGuard</strong>。再打开下面的官网，下载 <strong>Loopback 配置文件</strong>，导入 WireGuard 并把开关打开。这是让手机「自己连自己」的本地回环，不会把你的流量发到别处。",
+              actions: [{ label: "打开 SideInstaller 官网下载配置", href: SIDEINSTALLER_SITE }]
+            },
+            {
+              title: "打开开发者模式",
+              body: "打开手机 <strong>设置 → 隐私与安全性 → 开发者模式</strong>，把开关打开，按提示<strong>重启手机</strong>，重启后再确认一次开启。找不到这个选项的话，先完成上一步再回来看。"
+            },
+            {
+              title: "用 a-Shell mini 运行 siboot 命令",
+              body: "去 <strong>App Store</strong> 下载 <strong>a-Shell mini</strong> 打开它，把官网页面上给出的 <strong>siboot 命令</strong>整段复制粘贴进去运行，按屏幕提示操作。跑完后，桌面上会出现 <strong>SideInstaller</strong>。",
+              actions: [
+                { label: "去官网复制 siboot 命令", href: SIDEINSTALLER_SITE },
+                { label: "官方 GitHub（备用）", href: SIDEINSTALLER_GITHUB }
+              ]
+            },
+            {
+              title: "在 SideInstaller 里装 SideStore",
+              body: "打开桌面上的 <strong>SideInstaller</strong>，选择 <strong>SideStore（稳定版）</strong>，登录<strong>你自己的 Apple 账号</strong>完成签名安装。密码只在这一步的 App 里输入，不要输到任何网页里。",
+              note: "装好后桌面会出现 SideStore。如果提示要信任开发者：设置 → 通用 → VPN 与设备管理，点你的 Apple 账号选「信任」。"
+            },
+            {
+              title: "在 SideStore 里安装 TrisomeTV",
+              body: "点下面按钮<strong>下载 TrisomeTV 安装包（IPA）</strong>，下载完用 <strong>SideStore 打开它</strong>（或在 SideStore 里点「+」选中这个文件），等它装完，桌面上就有 TrisomeTV 了。之后每 7 天到期前，打开 SideStore 点一下刷新续签即可，不用再碰电脑。",
+              actions: [{ label: "下载 TrisomeTV 安装包", ipa: true, primary: true }]
+            }
+          ]
+        },
+        trollstore: {
+          title: "TrollStore 路线：装一次，免续签",
+          intro: "你的系统版本能装 TrollStore（巨魔）。装好之后，TrisomeTV 一次装好长期能用，不用每 7 天续签，是最省心的路线。",
+          introPreview: "如果你的 iPhone 是 iOS 14.0 – 17.0，就走这条路线：装好 TrollStore（巨魔）后，TrisomeTV 一次装好长期能用，不用每 7 天续签。下面是路线预览。",
+          steps: [
+            {
+              title: "先把 TrollStore 装到手机上",
+              body: "按你的机型和系统版本，用对应的 TrollStore 安装器把 <strong>TrollStore</strong> 装好，桌面上出现 TrollStore 图标就算成功。安装器只从 TrollStore 官方渠道获取，不要用收费代装。",
+              note: "注意：<strong>iOS 15.8.7 / 15.8.8 和 17.0 需要用电脑</strong>通过 TrollRestore 安装，这一步需要电脑；其他版本多数能在手机上完成。另外 iOS 16.7 正式版（非 RC）装不了 TrollStore，请改走 SideStore 路线。"
+            },
+            {
+              title: "下载 TrisomeTV 安装包",
+              body: "点下面按钮下载 <strong>TrisomeTV 安装包（IPA）</strong>，等下载完成，先别急着点开。",
+              actions: [{ label: "下载 TrisomeTV 安装包", ipa: true, primary: true }]
+            },
+            {
+              title: "用 TrollStore 打开安装",
+              body: "在「文件」里找到刚下载的安装包，<strong>长按 → 共享 → 用 TrollStore 打开</strong>；或者打开 TrollStore，点右上角「+」选中这个文件。点 <strong>Install</strong>，装完桌面上就有 TrisomeTV 了。",
+              note: "用 TrollStore 装的应用<strong>不用续签、不会掉签</strong>，以后更新 TrisomeTV 时重复这一步覆盖安装即可。"
+            }
+          ]
+        },
+        sidestore: {
+          title: "SideStore 路线：首次需要电脑",
+          intro: "说实话：你的系统版本现在没法全程免电脑。首次需要借一台电脑做配对文件，之后就不用电脑了，手机上每 7 天自动续签。不想用电脑的话，可以等升级到 iOS 27 后走免电脑路线。",
+          introPreview: "如果你的 iPhone 是 iOS 17.0.1 – 26.x，就走这条路线：说实话，这个版本没法全程免电脑，首次需要借一台电脑做配对文件，之后在手机上每 7 天续签。下面是路线预览。",
+          steps: [
+            {
+              title: "借一台电脑，做配对文件",
+              tag: "这一步需要电脑",
+              body: "在电脑（Mac 或 Windows 都行）上按 <strong>SideStore 官方说明</strong>操作：用数据线连上 iPhone，在手机上点「信任」，生成<strong>配对文件</strong>，并把 SideStore 装到手机上。这一步只做一次。",
+              note: "配对文件别删、别发给别人。手机大版本升级或抹掉重装后，可能需要重新做一次。"
+            },
+            {
+              title: "在手机上设置好 SideStore",
+              body: "打开 <strong>SideStore</strong>，按提示导入配对文件，登录<strong>你自己的 Apple 账号</strong>。如果提示信任开发者：设置 → 通用 → VPN 与设备管理，点你的账号选「信任」；再到 设置 → 隐私与安全性 打开<strong>开发者模式</strong>并重启。"
+            },
+            {
+              title: "下载并安装 TrisomeTV",
+              body: "点下面按钮<strong>下载 TrisomeTV 安装包（IPA）</strong>，下载完用 <strong>SideStore 打开它</strong>（或在 SideStore 里点「+」选中这个文件），等装完桌面上就有 TrisomeTV 了。",
+              actions: [{ label: "下载 TrisomeTV 安装包", ipa: true, primary: true }]
+            },
+            {
+              title: "以后每 7 天续签一次",
+              body: "免费签名 7 天到期。<strong>到期前打开 SideStore 点刷新</strong>就能续签，全程在手机上完成，不用再连电脑。建议在 SideStore 里打开自动刷新提醒，别等过期打不开才想起来。",
+              note: "想彻底免电脑：等你的 iPhone 能升级到 <strong>iOS 27</strong> 后，回到本页会自动给你免电脑路线。"
+            }
+          ]
+        }
+      };
+
+      /* ---------------- 设备检测 ---------------- */
+      function detectDevice() {
+        var ua = navigator.userAgent || "";
+        var isIPhone = /iPhone|iPod/.test(ua);
+        var isIPad = /iPad/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var m = ua.match(/OS (\d+)[_.](\d+)(?:[_.](\d+))?/);
+        var version = null;
+        if (m && (isIPhone || isIPad)) {
+          version = [parseInt(m[1], 10), parseInt(m[2], 10), m[3] ? parseInt(m[3], 10) : 0];
+        }
+        return {
+          isIOS: isIPhone || isIPad,
+          device: isIPad ? "iPad" : "iPhone",
+          version: version,
+          inApp: /MicroMessenger|QQ\/|MQQBrowser/.test(ua)
+        };
+      }
+
+      function cmpVer(a, b) {
+        for (var i = 0; i < 3; i++) {
+          if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+        }
+        return 0;
+      }
+
+      function routeForVersion(v) {
+        if (!v) return null;
+        if (v[0] >= 27) return "sideinstaller";
+        /* iOS 16.7 正式版装不了 TrollStore，走 SideStore */
+        if (v[0] === 16 && v[1] === 7) return "sidestore";
+        if (cmpVer(v, [14, 0, 0]) >= 0 && cmpVer(v, [17, 0, 0]) <= 0) return "trollstore";
+        if (cmpVer(v, [17, 0, 0]) > 0 && v[0] < 27) return "sidestore";
+        return null; /* iOS 14 以下 */
+      }
+
+      function versionText(v) {
+        if (!v) return "";
+        if (v[2] > 0) return v.join(".");
+        if (v[1] > 0 || v[0] === 17) return v[0] + "." + v[1];
+        return String(v[0]);
+      }
+
+      function needsComputerForTroll(v) {
+        if (!v) return false;
+        return cmpVer(v, [17, 0, 0]) === 0 ||
+          cmpVer(v, [15, 8, 7]) === 0 ||
+          cmpVer(v, [15, 8, 8]) === 0;
+      }
+
+      /* ---------------- 状态与渲染 ---------------- */
+      var detected = detectDevice();
+      var autoRoute = detected.isIOS ? routeForVersion(detected.version) : null;
+      var currentRoute = autoRoute || "sideinstaller";
+      var isPreview = !autoRoute;
+      var currentStep = 0;
+
+      var els = {
+        big: document.getElementById("detectBig"),
+        sub: document.getElementById("detectSub"),
+        pill: document.getElementById("detectPill"),
+        qr: document.getElementById("qrBlock"),
+        wechat: document.getElementById("wechatBanner"),
+        manualToggle: document.getElementById("manualToggle"),
+        manualPanel: document.getElementById("manualPanel"),
+        routeTitle: document.getElementById("routeTitle"),
+        routeIntro: document.getElementById("routeIntro"),
+        routeAlert: document.getElementById("routeAlert"),
+        progressText: document.getElementById("progressText"),
+        progressCount: document.getElementById("progressCount"),
+        progressBar: document.getElementById("progressBar"),
+        progressFill: document.getElementById("progressFill"),
+        steps: document.getElementById("steps"),
+        finish: document.getElementById("finishCard"),
+        restart: document.getElementById("restartBtn")
+      };
+
+      var ROUTE_PILL = {
+        sideinstaller: { text: "已为你选好：免电脑路线", cls: "pill" },
+        trollstore: { text: "已为你选好：TrollStore 免续签路线", cls: "pill green" },
+        sidestore: { text: "已为你选好：SideStore 路线（首次需电脑）", cls: "pill grey" }
+      };
+
+      function renderDetection() {
+        if (detected.inApp) els.wechat.hidden = false;
+        if (!detected.isIOS) {
+          els.big.textContent = "这台设备不是 iPhone";
+          els.sub.textContent = "TrisomeTV 要装在 iPhone / iPad 上。请用你的 iPhone 扫下面的码，或把本页地址发到手机上打开，页面会自动识别版本。";
+          els.qr.hidden = false;
+          els.pill.hidden = false;
+          els.pill.className = "pill grey";
+          els.pill.textContent = "下面先给你预览免电脑路线，也可以手动切换";
+          return;
+        }
+        if (!detected.version) {
+          els.big.textContent = "检测到 " + detected.device;
+          els.sub.textContent = "没读出你的系统版本（在 设置 → 通用 → 关于本机 里看）。请在下面手动选你的版本路线。";
+          els.pill.hidden = false;
+          els.pill.className = "pill grey";
+          els.pill.textContent = "下面先预览免电脑路线，请手动确认版本";
+          openManual(true);
+          return;
+        }
+        var v = versionText(detected.version);
+        els.big.textContent = "检测到 " + detected.device + " · iOS " + v;
+        if (!autoRoute) {
+          els.sub.textContent = "你的系统版本太旧了，暂时装不了。建议先升级系统，或在下面看看其他路线。";
+          els.pill.hidden = false;
+          els.pill.className = "pill grey";
+          els.pill.textContent = "下面先预览免电脑路线";
+          openManual(true);
+          return;
+        }
+        if (detected.version[0] === 16 && detected.version[1] === 7) {
+          els.sub.textContent = "iOS 16.7 正式版装不了 TrollStore，所以给你安排了 SideStore 路线。";
+        } else if (autoRoute === "sideinstaller") {
+          els.sub.textContent = "好消息：你的系统可以全程免电脑安装，跟着下面步骤点就行。";
+        } else if (autoRoute === "trollstore") {
+          els.sub.textContent = needsComputerForTroll(detected.version)
+            ? "你的版本能装 TrollStore 免续签，不过装 TrollStore 这一步需要一台电脑，下面会标清楚。"
+            : "你的版本能装 TrollStore，装好后 TrisomeTV 免续签，长期能用。";
+        } else {
+          els.sub.textContent = "你的版本首次安装需要借一台电脑，之后在手机上续签就行，下面如实标了哪一步要用电脑。";
+        }
+        var pill = ROUTE_PILL[autoRoute];
+        els.pill.hidden = false;
+        els.pill.className = pill.cls;
+        els.pill.textContent = pill.text;
+      }
+
+      function stepTag(routeKey, step, index) {
+        if (step.tag) return '<span class="tag">' + step.tag + "</span>";
+        if (routeKey === "trollstore" && index === 0 && needsComputerForTroll(detected.version) && !isPreview) {
+          return '<span class="tag">这一步需要电脑</span>';
+        }
+        return "";
+      }
+
+      function renderRoute(scrollToStep) {
+        var route = ROUTES[currentRoute];
+        var total = route.steps.length;
+        var finished = currentStep >= total;
+
+        els.routeTitle.textContent = route.title + (isPreview ? "（预览）" : "");
+        els.routeIntro.textContent = isPreview && route.introPreview ? route.introPreview : route.intro;
+        if (route.alert) {
+          els.routeAlert.innerHTML = route.alert;
+          els.routeAlert.hidden = false;
+        } else {
+          els.routeAlert.hidden = true;
+        }
+
+        var doneCount = Math.min(currentStep, total);
+        els.progressText.innerHTML = finished
+          ? "<b>全部完成</b>"
+          : "第 <b>" + (currentStep + 1) + "</b> 步";
+        els.progressCount.textContent = "共 " + total + " 步 · 已完成 " + doneCount + " 步";
+        var pct = Math.round((doneCount / total) * 100);
+        els.progressFill.style.width = pct + "%";
+        els.progressBar.setAttribute("aria-valuenow", String(pct));
+
+        els.steps.innerHTML = "";
+        route.steps.forEach(function (step, i) {
+          var li = document.createElement("li");
+          var state = i < currentStep ? "done" : i === currentStep ? "current" : "todo";
+          li.className = "step " + state;
+          li.id = "step-" + i;
+
+          var numHtml = state === "done"
+            ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : String(i + 1);
+
+          var html =
+            '<div class="head">' +
+              '<span class="num" aria-hidden="true">' + numHtml + "</span>" +
+              '<h3 class="title">' + step.title + stepTag(currentRoute, step, i) + "</h3>" +
+              (state === "done"
+                ? '<button type="button" class="revisit" data-goto="' + i + '">重看这步</button>'
+                : "") +
+            "</div>";
+
+          if (state === "current") {
+            html += '<p class="body">' + step.body + "</p>";
+            if (step.note) html += '<div class="note">' + step.note + "</div>";
+            html += '<div class="actions">';
+            (step.actions || []).forEach(function (a) {
+              var href = a.ipa ? IPA_DOWNLOAD_URL : a.href;
+              html += '<a class="btn' + (a.primary ? " primary" : "") + '" href="' + href + '"' +
+                (a.ipa ? "" : ' target="_blank" rel="noopener noreferrer"') + ">" +
+                a.label + (a.ipa ? "" : ' <span class="ext">↗</span>') + "</a>";
+            });
+            html += '<button type="button" class="btn done-btn" data-next="1">' +
+              (i === total - 1 ? "装好了，完成 ✓" : "完成了，下一步 ✓") + "</button>";
+            html += "</div>";
+          }
+          li.innerHTML = html;
+          els.steps.appendChild(li);
+        });
+
+        els.finish.hidden = !finished;
+
+        document.querySelectorAll(".route-opt").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-route") === currentRoute ? "true" : "false");
+        });
+
+        if (scrollToStep) {
+          var target = finished ? els.finish : document.getElementById("step-" + currentStep);
+          if (target) target.scrollIntoView({ block: "center" });
+        }
+      }
+
+      function selectRoute(key, manual) {
+        currentRoute = key;
+        currentStep = 0;
+        if (manual) isPreview = key !== autoRoute;
+        renderRoute(false);
+      }
+
+      function openManual(open) {
+        els.manualPanel.hidden = !open;
+        els.manualToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      els.manualToggle.addEventListener("click", function () {
+        openManual(els.manualPanel.hidden);
+      });
+
+      document.querySelectorAll(".route-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectRoute(btn.getAttribute("data-route"), true);
+          document.querySelector(".route-head").scrollIntoView({ block: "start" });
+        });
+      });
+
+      els.steps.addEventListener("click", function (e) {
+        var next = e.target.closest("[data-next]");
+        var gotoBtn = e.target.closest("[data-goto]");
+        if (next) {
+          currentStep += 1;
+          renderRoute(true);
+        } else if (gotoBtn) {
+          currentStep = parseInt(gotoBtn.getAttribute("data-goto"), 10);
+          renderRoute(true);
+        }
+      });
+
+      els.restart.addEventListener("click", function () {
+        currentStep = 0;
+        renderRoute(true);
+      });
+
+      renderDetection();
+      renderRoute(false);
+    </script>
+  </body>
+</html>
