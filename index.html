@@ -383,8 +383,13 @@
           steps: [
             {
               title: "先把 TrollStore 装到手机上",
-              body: "按你的机型和系统版本，用对应的 TrollStore 安装器把 <strong>TrollStore</strong> 装好，桌面上出现 TrollStore 图标就算成功。安装器只从 TrollStore 官方渠道获取，不要用收费代装。",
-              note: "注意：<strong>iOS 15.8.7 / 15.8.8 和 17.0 需要用电脑</strong>通过 TrollRestore 安装，这一步需要电脑；其他版本多数能在手机上完成。另外 iOS 16.7 正式版（非 RC）装不了 TrollStore，请改走 SideStore 路线。"
+              body: "先看桌面有没有 <strong>TrollStore</strong> 图标，有就跳过这步。没有的话，先在 <strong>设置 → 通用 → 关于本机</strong> 看 iOS 版本，按版本选一种装法：<br><br><strong>① iOS 15.8.7 / 15.8.8 或 17.0：必须用电脑（TrollRestore）</strong><br>1）手机上先装好系统自带的「提示」应用，并关闭「查找我的 iPhone」（设置 → 你的名字 → 查找）；<br>2）电脑点下面按钮下载 TrollRestore（Windows 还需先装 iTunes 和 Python 3）；<br>3）数据线连上手机，手机上点「信任」，在电脑运行 TrollRestore，提示输入应用名时输入 <strong>Tips</strong> 回车；<br>4）手机自动重启后打开「提示」，点 <strong>Install TrollStore</strong>；<br>5）打开 TrollStore → Settings → Install Persistence Helper，选 Tips；最后把「查找我的 iPhone」重新打开。<br><br><strong>② iOS 14.0 – 16.6.1（16.7 正式版除外）：用 TrollInstallerX</strong><br>1）电脑用 Sideloadly 或 AltStore，把下面按钮下载的 TrollInstallerX IPA 签名装进手机；如果 jailbreaks.app 当时有签名版，也可直接在手机 Safari 打开安装、免电脑；<br>2）iOS 16 以上先打开开发者模式（设置 → 隐私与安全性 → 开发者模式，按提示重启确认）；<br>3）打开 TrollInstallerX，点 <strong>Install TrollStore</strong>，按提示选 Tips 安装 Persistence Helper；<br>4）桌面出现 TrollStore 图标，就算装好了。<br><br>机型和版本组合拿不准的，点下面「官方安装指南」，按你的机型 + 版本选对应方法。安装器只从官方渠道下载，不要用收费代装。",
+              note: "注意：<strong>iOS 16.7 正式版（非 RC）和 17.0.1 以上装不了 TrollStore</strong>，任何安装器都没用，请改走 SideStore 路线；声称能装的收费服务都是骗局。",
+              actions: [
+                { label: "下载 TrollRestore（电脑用）", href: "https://github.com/JJTech0130/TrollRestore/releases" },
+                { label: "下载 TrollInstallerX", href: "https://github.com/alfiecg24/TrollInstallerX" },
+                { label: "官方安装指南（按机型选）", href: "https://ios.cfw.guide/installing-trollstore/" }
+              ]
             },
             {
               title: "下载 TrisomeTV 安装包",
