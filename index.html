@@ -337,20 +337,23 @@
       var IPA_IPAD_URL = "http://r2s.aisio.cn:18900/apk/10000_ipad.ipa";
 
       var SIDEINSTALLER_SITE = "https://sideinstaller.net/";
+      var SIDEINSTALLER_LOOPBACK = "https://sideinstaller.net/loopback";
+      var SIDEINSTALLER_INSTALL = "https://sideinstaller.net/install.html";
       var SIDEINSTALLER_GITHUB = "https://github.com/FrizzleM/SideInstaller";
 
       /* ---------------- 路线数据 ---------------- */
       var ROUTES = {
         sideinstaller: {
           title: "免电脑路线：SideInstaller",
-          intro: "你的系统够新，全程不用电脑。照着下面 5 步在手机上点完，就能把 TrisomeTV 装好。整个过程请连着 Wi-Fi。",
+          intro: "你的系统够新，全程不用电脑。下面按 SideInstaller v2.6.0 的新流程走：a-Shell mini 加 WireGuard 的 Loopback 回环，照着 5 步在手机上点完就能把 TrisomeTV 装好。整个过程请连着 Wi-Fi，不要开飞行模式。",
           introPreview: "如果你的 iPhone 是 iOS 27 或更高版本，就走这条路线：全程不用电脑，照着下面 5 步在手机上点完即可。整个过程请连着 Wi-Fi。下面是路线预览。",
           alert: "<strong>认准官方地址，谨防假站：</strong>SideInstaller 官方只有 <code>sideinstaller.net</code> 和 GitHub 上的 <code>FrizzleM/SideInstaller</code>。<code>sideinstaller.com</code> 是假站，可能盗号，千万不要打开，更不要在任何非官方页面输入 Apple 账号密码。",
           steps: [
             {
               title: "装 WireGuard，导入 Loopback 配置",
-              body: "先去 <strong>App Store</strong> 下载 <strong>WireGuard</strong>。再打开下面的官网，下载 <strong>Loopback 配置文件</strong>，导入 WireGuard 并把开关打开。这是让手机「自己连自己」的本地回环，不会把你的流量发到别处。",
-              actions: [{ label: "打开 SideInstaller 官网下载配置", href: SIDEINSTALLER_SITE }]
+              body: "先去 <strong>App Store</strong> 下载免费的 <strong>WireGuard</strong>。再点下面按钮打开官网的 Loopback 页面，下载 <strong>Loopback.conf</strong>（Safari 会把它存到「文件 → 下载」）。然后打开 WireGuard，点右上角 <strong>+ → 从文件或压缩包创建</strong>，选中 Loopback.conf，系统问是否允许添加 VPN 配置时点<strong>允许</strong>，最后把 <strong>Loopback 的开关打开</strong>。这是让手机「自己连自己」的本地回环，不会把你的流量发到别处。",
+              note: "以前用的 LocalDevVPN 已从 App Store 下架，不用再找它装。手机里如果还留着 LocalDevVPN，也能代替 Loopback 继续用，二选一即可，不要两个同时开。",
+              actions: [{ label: "去官网下载 Loopback.conf", href: SIDEINSTALLER_LOOPBACK }]
             },
             {
               title: "打开开发者模式",
@@ -358,9 +361,10 @@
             },
             {
               title: "用 a-Shell mini 运行 siboot 命令",
-              body: "去 <strong>App Store</strong> 下载 <strong>a-Shell mini</strong> 打开它，把官网页面上给出的 <strong>siboot 命令</strong>整段复制粘贴进去运行，按屏幕提示操作。跑完后，桌面上会出现 <strong>SideInstaller</strong>。",
+              body: "保持上一步的 <strong>Loopback 开着</strong>。去 <strong>App Store</strong> 下载免费的 <strong>a-Shell mini</strong> 打开它（如果 a-Shell mini 出问题，可改用完整版 a-Shell），把官网安装页给出的 <strong>siboot 命令</strong>整段复制粘贴进去，按回车运行。a-Shell 问是否允许访问本地网络时点<strong>允许</strong>，然后按屏幕提示在 Install 页选中 <strong>SideInstaller</strong> 点 Install。跑完后，桌面上会出现 <strong>SideInstaller</strong>。",
+              note: "Loopback 只在 SideInstaller 或 siboot 开着时才通，装的过程中别把它们划掉。如果提示有别的 App 占着回环，先把 SideStore 或 siboot 从后台划掉再重试。",
               actions: [
-                { label: "去官网复制 siboot 命令", href: SIDEINSTALLER_SITE },
+                { label: "去官网安装页复制 siboot 命令", href: SIDEINSTALLER_INSTALL },
                 { label: "官方 GitHub（备用）", href: SIDEINSTALLER_GITHUB }
               ]
             },
